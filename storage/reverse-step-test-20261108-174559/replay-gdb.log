@@ -1,0 +1,22 @@
+warning: Missing auto-load script at offset 0 in section .debug_gdb_scripts
+of file C:/Users/Jakob/Documents/workspace/jos/dist/x86_64/kernel.bin.
+Use `info auto-load python-scripts [REGEXP]' to list them.
+0x000000000000fff0 in ?? ()
+Hardware assisted breakpoint 1 at 0xffff8000010bc9ae: file kernel/src/kernel.rs, line 51.
+
+Breakpoint 1, jos::kernel_main () at kernel/src/kernel.rs:51
+51	    serial::init_serial();
+REPLAY_BREAK_PC=0xffff8000010bc9ae
+=> 0xffff8000010bc9ae <jos::kernel_main+1214>:	call   0xffff8000010e3ef0 <_RNvNtCsbMB2zVdpUwd_3jos6serial11init_serial>
+Replaying execution 'C:\Users\Jakob\Documents\workspace\jos\storage\reverse-step-test-20261108-174559\record.bin': instruction count = 305073580
+0xffff8000010bc9a6 in jos::kernel_main () at kernel/src/kprint.rs:57
+57	            kprinter.written += 1;
+REVERSE_PC=0xffff8000010bc9a6
+=> 0xffff8000010bc9a6 <jos::kernel_main+1206>:	mov    QWORD PTR [rsp+0x1c0],rax
+Replaying execution 'C:\Users\Jakob\Documents\workspace\jos\storage\reverse-step-test-20261108-174559\record.bin': instruction count = 305073579
+
+Breakpoint 1, jos::kernel_main () at kernel/src/kernel.rs:51
+51	    serial::init_serial();
+FORWARD_PC=0xffff8000010bc9ae
+Replaying execution 'C:\Users\Jakob\Documents\workspace\jos\storage\reverse-step-test-20261108-174559\record.bin': instruction count = 305073580
+[Inferior 1 (process 1) detached]

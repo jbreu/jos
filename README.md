@@ -58,12 +58,12 @@ https://www.qemu.org/docs/master/system/replay.html
   -drive file=dist/x86_64/kernel.iso,format=raw,if=none,id=cd,read-only=on `
   -drive driver=blkreplay,if=none,image=cd,id=cd-replay,read-only=on `
   -device ide-cd,drive=cd-replay,bus=ide.1,unit=0`
-- Qemu monitor: `savevm TAG` (multiple times if needed)
+- BROKEN FOR NOW: Qemu monitor: `savevm NAME` see https://gitlab.com/qemu-project/qemu/-/issues/3546
 - Qemu monitor: `quit`
 - Terminal: `qemu-system-x86_64 `
   -action panic=pause -no-reboot -no-shutdown `
   -monitor stdio -s -S -net none `
-  -icount shift=auto,rr=replay,rrfile=record.bin,rrsnapshot=TAG `
+  -icount shift=auto,rr=replay,rrfile=record.bin,rrsnapshot=init `
   -drive file=storage/recording.qcow2,format=qcow2,if=none,id=disk `
   -drive driver=blkreplay,if=none,image=disk,id=disk-replay `
   -device ide-hd,drive=disk-replay,bus=ide.0,unit=0 `
@@ -72,6 +72,8 @@ https://www.qemu.org/docs/master/system/replay.html
   -device ide-cd,drive=cd-replay,bus=ide.1,unit=0`
 - Debug Console (gdb): `rsi`
 
+Important: running beyond the last snapshot wont work in replay mode!
+
 ## Kudos
 
-Bootstrapped by "Write Your Own 64-bit Operating System Kernel From Scratch" by https://github.com/davidcallanan/jos
+Bootstrapped by "Write Your Own 64-bit Operating System Kernel From Scratch" by https://github.com/davidcallanan/os-series
